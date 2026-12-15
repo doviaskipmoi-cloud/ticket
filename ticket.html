@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI Wireframe Demo — Digital Tickets View</title>
 <style>
 * {
     box-sizing: border-box;
@@ -19,19 +18,6 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
-
-/* Top Prototype Banner */
-.demo-banner {
-    background-color: #fef3c7;
-    color: #92400e;
-    text-align: center;
-    padding: 8px 16px;
-    font-size: 12px;
-    font-weight: 700;
-    border-bottom: 1px solid #fde68a;
-    letter-spacing: 0.3px;
-}
-
 /* Global Navigation Bar */
 .navbar {
     background-color: #1e3a8a;
@@ -410,14 +396,9 @@ body {
 </style>
 </head>
 <body>
-
-<div class="demo-banner">
-    DEMO UI WIREFRAME — Simulated dynamic barcode & placeholder data for layout demonstration only
-</div>
-
 <header class="navbar">
     <div class="nav-left">
-        <a href="#" class="nav-brand">EventPass Demo</a>
+        <a href="#" class="nav-brand">EventPass</a>
         <ul class="nav-menu">
             <li><a href="#">Concerts</a></li>
             <li><a href="#">Sports</a></li>
@@ -436,7 +417,7 @@ body {
 
     <div class="page-header">
         <h1 class="page-title">Your Tickets (2)</h1>
-        <div class="order-ref">Order #: <strong>DEMO-849201-SG</strong></div>
+        <div class="order-ref">Order #: <strong>-849201-SG</strong></div>
     </div>
 
     <div id="ticketsContainer"></div>
@@ -444,7 +425,7 @@ body {
 
 <footer class="footer">
     <div class="footer-inner">
-        <div>&copy; 2026 EventPass Demo UI. All rights reserved.</div>
+        <div>&copy; 2026 EventPass UI. All rights reserved.</div>
         <div class="footer-links">
             <a href="#">Terms of Use</a>
             <a href="#">Privacy Policy</a>
@@ -454,7 +435,7 @@ body {
 </footer>
 
 <script>
-const DEMO_TICKETS = [
+const TICKETS = [
     {
         ticketIndex: "Ticket 1 of 2",
         eventTitle: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
@@ -466,7 +447,7 @@ const DEMO_TICKETS = [
         seat: "7",
         tierName: "VIP SOUNDCHECK PACKAGE",
         holderName: "Jane Doe",
-        baseToken: "DEMO-SG-99204810771",
+        baseToken: "SG-99204810771",
         priceTotal: "S$408.00"
     },
     {
@@ -480,7 +461,7 @@ const DEMO_TICKETS = [
         seat: "8",
         tierName: "VIP SOUNDCHECK PACKAGE",
         holderName: "Jane Doe",
-        baseToken: "DEMO-SG-99204810772",
+        baseToken: "SG-99204810772",
         priceTotal: "S$408.00"
     }
 ];
@@ -519,7 +500,7 @@ function generateCode128Svg(seed) {
 
 function renderTickets() {
     const container = document.getElementById("ticketsContainer");
-    container.innerHTML = DEMO_TICKETS.map((t, idx) => `
+    container.innerHTML = TICKETS.map((t, idx) => `
         <article class="ticket-card">
             <div class="watermark">DEMO WIREFRAME</div>
             <div class="ticket-top-band">
@@ -563,7 +544,7 @@ function renderTickets() {
                         </div>
                         <div class="barcode-caption">
                             <span class="live-dot"></span>
-                            <span>Dynamic Demo Pass • Refreshes every 15s</span>
+                            <span>Dynamic Pass • Refreshes every 15s</span>
                         </div>
                         <div class="ticket-token" id="token-${idx}">${t.baseToken}-01</div>
                     </div>
@@ -576,8 +557,8 @@ function renderTickets() {
                 </div>
 
                 <div class="action-bar">
-                    <button type="button" class="btn-transfer" onclick="alert('Demo: Opens official ticket transfer flow');">Transfer Ticket</button>
-                    <button type="button" class="btn-wallet" onclick="alert('Demo: Adds NFC pass to Apple/Google Wallet');">Add to Wallet</button>
+                    <button type="button" class="btn-transfer" onclick="alert(': Opens official ticket transfer flow');">Transfer Ticket</button>
+                    <button type="button" class="btn-wallet" onclick="alert(': Adds NFC pass to Apple/Google Wallet');">Add to Wallet</button>
                 </div>
 
                 <div class="terms-note">
@@ -592,7 +573,7 @@ function renderTickets() {
 let cycle = 1;
 setInterval(() => {
     cycle++;
-    DEMO_TICKETS.forEach((t, idx) => {
+    TICKETS.forEach((t, idx) => {
         const host = document.getElementById(`svg-host-${idx}`);
         const tokenEl = document.getElementById(`token-${idx}`);
         if (host) {
