@@ -147,11 +147,27 @@ body {
 }
 
 .card {
+    position: relative;
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 20px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+/* Subtle Wireframe Watermark */
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    font-size: 42px;
+    font-weight: 900;
+    color: rgba(156, 163, 175, 0.14);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
 }
 
 .card-title {
@@ -229,7 +245,13 @@ body {
     gap: 10px;
 }
 
+.btn-row {
+    display: flex;
+    gap: 10px;
+}
+
 .btn-primary {
+    flex: 2;
     background-color: #1d4ed8;
     color: #ffffff;
     border: none;
@@ -245,10 +267,28 @@ body {
     background-color: #1e40af;
 }
 
+.btn-secondary {
+    flex: 1;
+    background-color: #ffffff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background-color: #eff6ff;
+}
+
 .download-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
-    margin-top: 8px;
+    margin-top: 6px;
     font-size: 13px;
 }
 
@@ -342,6 +382,7 @@ body {
     <div class="content-grid">
         <!-- Left Column: Event & Ticket Details -->
         <section class="card">
+            <div class="watermark">DEMO WIREFRAME</div>
             <div class="card-title">
                 <span>Event & Ticket Summary</span>
                 <span class="status-badge">Confirmed</span>
@@ -383,7 +424,10 @@ body {
             </div>
 
             <div class="action-group">
-                <button type="button" class="btn-primary" id="openTicketsBtn">View Individual Tickets</button>
+                <div class="btn-row">
+                    <button type="button" class="btn-primary" id="openTicketsBtn">View Individual Tickets</button>
+                    <button type="button" class="btn-secondary" onclick="alert('Demo: Opens ticket transfer modal');">Transfer Tickets</button>
+                </div>
                 <div class="download-links">
                     <a href="#download-pdf" onclick="alert('Demo: Triggers PDF e-Ticket download'); return false;">⬇ Download e-Tickets (PDF)</a>
                     <a href="#download-receipt" onclick="alert('Demo: Triggers tax invoice download'); return false;">📄 Download Tax Invoice</a>
@@ -393,6 +437,7 @@ body {
 
         <!-- Right Column: Buyer & Billing Info -->
         <aside class="card">
+            <div class="watermark">DEMO</div>
             <div class="card-title">
                 <span>Buyer & Billing</span>
             </div>
