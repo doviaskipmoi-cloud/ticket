@@ -27,8 +27,9 @@ body {
     text-align: center;
     padding: 8px 16px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     border-bottom: 1px solid #fde68a;
+    letter-spacing: 0.3px;
 }
 
 /* Global Navigation Bar */
@@ -93,7 +94,7 @@ body {
 
 /* Main Container */
 .main-container {
-    max-width: 560px;
+    max-width: 520px;
     width: 100%;
     margin: 28px auto;
     padding: 0 16px;
@@ -129,15 +130,15 @@ body {
     position: relative;
     background: #ffffff;
     border: 1px solid #d1d5db;
-    border-radius: 12px;
+    border-radius: 14px;
     margin-bottom: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     overflow: hidden;
 }
 
 .watermark {
     position: absolute;
-    top: 48%;
+    top: 52%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-24deg);
     font-size: 38px;
@@ -210,104 +211,113 @@ body {
     color: #111827;
 }
 
-/* Dynamic Barcode & QR Zone */
+/* Ticket Tear-off Divider */
 .pass-divider {
     border-top: 2px dashed #e5e7eb;
-    margin: 18px -20px;
+    margin: 20px -20px;
     position: relative;
 }
 
-.barcode-box {
+.pass-divider::before,
+.pass-divider::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 18px;
+    height: 18px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+}
+
+.pass-divider::before { left: -10px; }
+.pass-divider::after { right: -10px; }
+
+/* SafeTix-Style Dynamic Linear Barcode Container */
+.barcode-section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 0 4px;
+    padding: 6px 0 4px;
 }
 
-.qr-frame {
+.safetix-box {
     position: relative;
-    padding: 10px;
-    border: 2px solid #1d4ed8;
-    border-radius: 8px;
+    width: 100%;
+    max-width: 310px;
     background: #ffffff;
-    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 16px 10px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
     overflow: hidden;
 }
 
-/* Animated Dynamic Scanner Line */
-.scan-beam {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #2563eb, transparent);
-    box-shadow: 0 0 8px #3b82f6;
-    animation: scanMove 2.2s infinite ease-in-out;
-}
-
-@keyframes scanMove {
-    0%, 100% { top: 6px; }
-    50% { top: calc(100% - 9px); }
-}
-
-/* Dynamic Rotating Linear Barcode */
-.linear-barcode-wrap {
-    width: 240px;
-    height: 46px;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    padding: 6px 10px;
-    background: #ffffff;
+.barcode-svg-wrap {
+    position: relative;
+    width: 100%;
+    height: 68px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    overflow: hidden;
-    position: relative;
+    justify-content: center;
 }
 
-.barcode-bars {
+/* Sweeping Blue Security Beam */
+.sweep-line {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 4px;
+    background: #2563eb;
+    box-shadow: 0 0 12px 3px rgba(37, 99, 235, 0.65);
+    border-radius: 2px;
+    animation: sweepHorizontal 2.4s infinite ease-in-out;
+}
+
+@keyframes sweepHorizontal {
+    0% { left: 2%; }
+    50% { left: 96%; }
+    100% { left: 2%; }
+}
+
+.barcode-caption {
+    margin-top: 10px;
     display: flex;
-    align-items: stretch;
-    gap: 2px;
-    height: 100%;
-    width: 100%;
-}
-
-.bar {
-    background: #111827;
-    height: 100%;
-    transition: width 0.4s ease, opacity 0.4s ease;
-}
-
-.dynamic-status {
-    margin-top: 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     font-size: 11px;
     font-weight: 600;
     color: #1d4ed8;
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
 
-.pulse-dot {
+.live-dot {
     width: 7px;
     height: 7px;
-    background-color: #16a34a;
+    background: #16a34a;
     border-radius: 50%;
-    animation: pulse 1.5s infinite;
+    animation: blink 1.4s infinite;
 }
 
-@keyframes pulse {
-    0% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.3); }
-    100% { opacity: 1; transform: scale(1); }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
-.barcode-id {
+.ticket-token {
     margin-top: 4px;
-    font-family: monospace;
-    font-size: 12px;
-    color: #4b5563;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: #6b7280;
+    letter-spacing: 0.5px;
+}
+
+.screenshot-notice {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #6b7280;
+    text-align: center;
 }
 
 /* Ticket Actions & Pricing */
@@ -327,7 +337,7 @@ body {
     gap: 10px;
 }
 
-.btn-download {
+.btn-transfer {
     flex: 1;
     background-color: #1d4ed8;
     color: #ffffff;
@@ -339,7 +349,7 @@ body {
     cursor: pointer;
 }
 
-.btn-download:hover {
+.btn-transfer:hover {
     background-color: #1e40af;
 }
 
@@ -353,6 +363,17 @@ body {
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+}
+
+.btn-wallet:hover {
+    background-color: #1f2937;
+}
+
+.terms-note {
+    margin-top: 14px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #9ca3af;
 }
 
 /* Footer */
@@ -391,7 +412,7 @@ body {
 <body>
 
 <div class="demo-banner">
-    UI PROTOTYPE / WIREFRAME DEMO — Simulated barcodes & placeholder data for layout demonstration only
+    DEMO UI WIREFRAME — Simulated dynamic barcode & placeholder data for layout demonstration only
 </div>
 
 <header class="navbar">
@@ -436,7 +457,7 @@ body {
 const DEMO_TICKETS = [
     {
         ticketIndex: "Ticket 1 of 2",
-        eventTitle: "SAMPLE WORLD TOUR IN SINGAPORE",
+        eventTitle: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
         dateTime: "20 Dec 2026 (Sun.) • 07:00 PM",
         venue: "National Stadium, Singapore",
         gate: "GATE 3",
@@ -445,12 +466,12 @@ const DEMO_TICKETS = [
         seat: "7",
         tierName: "VIP SOUNDCHECK PACKAGE",
         holderName: "Jane Doe",
-        barcodeId: "DEMO-9920-4810-771",
+        baseToken: "DEMO-SG-99204810771",
         priceTotal: "S$408.00"
     },
     {
         ticketIndex: "Ticket 2 of 2",
-        eventTitle: "SAMPLE WORLD TOUR IN SINGAPORE",
+        eventTitle: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
         dateTime: "20 Dec 2026 (Sun.) • 07:00 PM",
         venue: "National Stadium, Singapore",
         gate: "GATE 3",
@@ -459,33 +480,41 @@ const DEMO_TICKETS = [
         seat: "8",
         tierName: "VIP SOUNDCHECK PACKAGE",
         holderName: "Jane Doe",
-        barcodeId: "DEMO-9920-4810-772",
+        baseToken: "DEMO-SG-99204810772",
         priceTotal: "S$408.00"
     }
 ];
 
-/* Placeholder SVG QR Matrix */
-function generatePlaceholderQrSvg() {
-    const size = 110;
-    const cells = 11;
-    const cellSize = size / cells;
-    let rects = "";
+/* Generate realistic Code-128 style SVG barcode with guard bars and quiet zones */
+function generateCode128Svg(seed) {
+    const startPattern = [2, 1, 1, 2, 1, 4]; // Code 128 Start B
+    const stopPattern  = [2, 3, 3, 1, 1, 1, 2]; // Code 128 Stop
+    const patterns = [
+        [2, 1, 2, 2, 2, 2], [2, 2, 2, 1, 2, 2], [1, 2, 1, 2, 2, 3],
+        [1, 1, 1, 3, 2, 3], [1, 3, 1, 1, 2, 3], [1, 1, 2, 2, 1, 4],
+        [2, 2, 1, 1, 1, 4], [1, 2, 2, 1, 1, 4], [3, 1, 1, 1, 2, 3],
+        [2, 1, 1, 3, 1, 3], [1, 1, 3, 1, 2, 3], [2, 3, 1, 1, 1, 3]
+    ];
 
-    for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-            const isCorner = (r < 3 && c < 3) || (r < 3 && c > cells - 4) || (r > cells - 4 && c < 3);
-            const isFilled = isCorner || ((r * 7 + c * 13) % 3 === 0);
-            if (isFilled) {
-                rects += `<rect x="${c * cellSize}" y="${r * cellSize}" width="${cellSize}" height="${cellSize}" fill="#111827"/>`;
-            }
-        }
+    let sequence = [...startPattern];
+    for (let i = 0; i < 11; i++) {
+        const idx = Math.abs((seed * (i + 3) + i * 7)) % patterns.length;
+        sequence = sequence.concat(patterns[idx]);
     }
-    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
-}
+    sequence = sequence.concat(stopPattern);
 
-function generateInitialBars() {
-    const widths = [2, 4, 1, 3, 2, 5, 1, 2, 4, 1, 3, 2, 1, 4, 2, 3, 1, 5, 2, 3, 1, 4, 2, 2, 4, 1, 3, 2];
-    return widths.map(w => `<div class="bar" style="width:${w}px;"></div>`).join("");
+    let x = 10; // Left quiet zone
+    let rects = "";
+    sequence.forEach((unit, i) => {
+        const barWidth = unit * 1.65;
+        if (i % 2 === 0) {
+            rects += `<rect x="${x.toFixed(2)}" y="0" width="${barWidth.toFixed(2)}" height="64" fill="#111827"/>`;
+        }
+        x += barWidth;
+    });
+    const totalWidth = (x + 10).toFixed(2);
+
+    return `<svg viewBox="0 0 ${totalWidth} 64" width="100%" height="64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
 }
 
 function renderTickets() {
@@ -524,23 +553,21 @@ function renderTickets() {
 
                 <div class="pass-divider"></div>
 
-                <div class="barcode-box">
-                    <div class="qr-frame">
-                        ${generatePlaceholderQrSvg()}
-                        <div class="scan-beam"></div>
-                    </div>
-
-                    <div class="linear-barcode-wrap">
-                        <div class="barcode-bars" id="bars-${idx}">
-                            ${generateInitialBars()}
+                <div class="barcode-section">
+                    <div class="safetix-box">
+                        <div class="barcode-svg-wrap">
+                            <div id="svg-host-${idx}" style="width:100%;">
+                                ${generateCode128Svg(idx + 17)}
+                            </div>
+                            <div class="sweep-line"></div>
                         </div>
+                        <div class="barcode-caption">
+                            <span class="live-dot"></span>
+                            <span>Dynamic Demo Pass • Refreshes every 15s</span>
+                        </div>
+                        <div class="ticket-token" id="token-${idx}">${t.baseToken}-01</div>
                     </div>
-
-                    <div class="dynamic-status">
-                        <span class="pulse-dot"></span>
-                        <span>Dynamic Demo Code • Auto-refreshes every 15s</span>
-                    </div>
-                    <div class="barcode-id" id="code-id-${idx}">${t.barcodeId}</div>
+                    <div class="screenshot-notice">Screenshots won't get you in — present live pass at entry</div>
                 </div>
 
                 <div class="ticket-footer-meta">
@@ -549,28 +576,34 @@ function renderTickets() {
                 </div>
 
                 <div class="action-bar">
-                    <button type="button" class="btn-download" onclick="alert('Demo: Downloads formatted PDF e-Ticket');">⬇ Download PDF e-Ticket</button>
-                    <button type="button" class="btn-wallet" onclick="alert('Demo: Adds pass to Mobile Wallet');">Add to Mobile Wallet</button>
+                    <button type="button" class="btn-transfer" onclick="alert('Demo: Opens official ticket transfer flow');">Transfer Ticket</button>
+                    <button type="button" class="btn-wallet" onclick="alert('Demo: Adds NFC pass to Apple/Google Wallet');">Add to Wallet</button>
+                </div>
+
+                <div class="terms-note">
+                    Entry subject to venue security checks and valid ID matching VIP package holder. Doors open 2 hours prior to showtime.
                 </div>
             </div>
         </article>
     `).join("");
 }
 
-/* Simulate periodic dynamic barcode token rotation */
+/* Periodically rotate barcode bars and dynamic token suffix */
+let cycle = 1;
 setInterval(() => {
-    document.querySelectorAll(".barcode-bars").forEach((barGroup, idx) => {
-        barGroup.querySelectorAll(".bar").forEach(bar => {
-            const newWidth = Math.floor(Math.random() * 4) + 1;
-            bar.style.width = `${newWidth}px`;
-        });
-        const tokenSuffix = Math.floor(100 + Math.random() * 900);
-        const idEl = document.getElementById(`code-id-${idx}`);
-        if (idEl) {
-            idEl.textContent = `${DEMO_TICKETS[idx].barcodeId}-${tokenSuffix}`;
+    cycle++;
+    DEMO_TICKETS.forEach((t, idx) => {
+        const host = document.getElementById(`svg-host-${idx}`);
+        const tokenEl = document.getElementById(`token-${idx}`);
+        if (host) {
+            host.innerHTML = generateCode128Svg(idx + 17 + cycle * 11);
+        }
+        if (tokenEl) {
+            const suffix = String((cycle * 37) % 100).padStart(2, "0");
+            tokenEl.textContent = `${t.baseToken}-${suffix}`;
         }
     });
-}, 4000);
+}, 15000);
 
 renderTickets();
 </script>
