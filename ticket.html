@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demo — Ticket Order Details</title>
+<title>UI Wireframe Demo — Digital Tickets View</title>
 <style>
 * {
     box-sizing: border-box;
@@ -12,222 +12,565 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    background: #f4f5f7;
-    color: #222222;
-}
-
-.page {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
 }
 
-/* Top Subtotal Header */
-.top-subtotal {
-    padding: 12px 18px;
-    background: #f7f7f7;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 16px;
-    font-weight: 700;
-    color: #2b2b2b;
-}
-
-/* Individual Ticket Block */
-.ticket-section {
-    padding: 20px 22px 26px;
-    border-bottom: 1px solid #dcdcdc;
-    background: #ffffff;
-}
-
-.ticket-section:last-child {
-    border-bottom: none;
-}
-
-.btn-wrap {
-    display: flex;
-    justify-content: center;
-    margin: 2px 0 22px;
-}
-
-.btn-wrap-bottom {
-    display: flex;
-    justify-content: center;
-    margin-top: 26px;
-}
-
-.print-btn {
-    background: #1c6ed5;
-    color: #ffffff;
-    border: none;
-    border-radius: 3px;
-    padding: 12px 26px;
-    font-size: 15px;
+/* Top Prototype Banner */
+.demo-banner {
+    background-color: #fef3c7;
+    color: #92400e;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.1px;
-    cursor: pointer;
+    border-bottom: 1px solid #fde68a;
 }
 
-.print-btn:hover {
-    background: #155bb5;
+/* Global Navigation Bar */
+.navbar {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-brand {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.avatar {
+    width: 24px;
+    height: 24px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 560px;
+    width: 100%;
+    margin: 28px auto;
+    padding: 0 16px;
+    flex: 1;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 14px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.order-ref {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+/* Ticket Card */
+.ticket-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.watermark {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-24deg);
+    font-size: 38px;
+    font-weight: 900;
+    color: rgba(156, 163, 175, 0.16);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.ticket-top-band {
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.ticket-body {
+    padding: 20px;
 }
 
 .event-title {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.45;
-    color: #262626;
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
     text-transform: uppercase;
-    margin-bottom: 10px;
 }
 
 .meta-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
-    color: #3a3a3a;
-    margin-bottom: 7px;
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 5px;
 }
 
-.meta-icon {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    color: #555555;
+/* Seat & Gate Grid */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px 0;
+    text-align: center;
 }
 
-.blue-label {
-    margin-top: 22px;
-    margin-bottom: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #1c6ed5;
-}
-
-.seat-sec {
-    font-size: 15px;
-    font-weight: 400;
-    color: #262626;
-    margin-bottom: 6px;
-}
-
-.seat-row {
-    font-size: 15px;
-    font-weight: 700;
-    color: #1f1f1f;
-}
-
-.ticket-line {
-    font-size: 14px;
-    font-weight: 400;
-    color: #262626;
+.seat-cell span {
+    display: block;
+    font-size: 11px;
+    color: #6b7280;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
 }
 
-.fee-text {
-    margin-top: 18px;
+.seat-cell strong {
     font-size: 15px;
+    font-weight: 800;
+    color: #111827;
+}
+
+/* Dynamic Barcode & QR Zone */
+.pass-divider {
+    border-top: 2px dashed #e5e7eb;
+    margin: 18px -20px;
+    position: relative;
+}
+
+.barcode-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 4px;
+}
+
+.qr-frame {
+    position: relative;
+    padding: 10px;
+    border: 2px solid #1d4ed8;
+    border-radius: 8px;
+    background: #ffffff;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+/* Animated Dynamic Scanner Line */
+.scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #2563eb, transparent);
+    box-shadow: 0 0 8px #3b82f6;
+    animation: scanMove 2.2s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+    0%, 100% { top: 6px; }
+    50% { top: calc(100% - 9px); }
+}
+
+/* Dynamic Rotating Linear Barcode */
+.linear-barcode-wrap {
+    width: 240px;
+    height: 46px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 6px 10px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.barcode-bars {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    height: 100%;
+    width: 100%;
+}
+
+.bar {
+    background: #111827;
+    height: 100%;
+    transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+.dynamic-status {
+    margin-top: 8px;
+    font-size: 11px;
     font-weight: 600;
-    color: #1c6ed5;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.subtotal-text {
-    margin-top: 18px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #1c6ed5;
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #16a34a;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.barcode-id {
+    margin-top: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+/* Ticket Actions & Pricing */
+.ticket-footer-meta {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.action-bar {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-download {
+    flex: 1;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-download:hover {
+    background-color: #1e40af;
+}
+
+.btn-wallet {
+    flex: 1;
+    background-color: #111827;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Footer */
+.footer {
+    background-color: #111827;
+    color: #9ca3af;
+    padding: 24px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+.footer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 18px;
+}
+
+.footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .nav-menu { display: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="page">
-    <div class="top-subtotal" id="topSubtotal">Subtotal: $816.00</div>
-    <div id="ticketsContainer"></div>
+<div class="demo-banner">
+    UI PROTOTYPE / WIREFRAME DEMO — Simulated barcodes & placeholder data for layout demonstration only
 </div>
+
+<header class="navbar">
+    <div class="nav-left">
+        <a href="#" class="nav-brand">EventPass Demo</a>
+        <ul class="nav-menu">
+            <li><a href="#">Concerts</a></li>
+            <li><a href="#">Sports</a></li>
+            <li><a href="#">Arts & Theater</a></li>
+            <li><a href="#">My Account</a></li>
+        </ul>
+    </div>
+    <div class="nav-profile">
+        <div class="avatar">JD</div>
+        <span>Jane Doe</span>
+    </div>
+</header>
+
+<main class="main-container">
+    <div class="breadcrumb">My Account &rsaquo; Order Details &rsaquo; Digital Tickets</div>
+
+    <div class="page-header">
+        <h1 class="page-title">Your Tickets (2)</h1>
+        <div class="order-ref">Order #: <strong>DEMO-849201-SG</strong></div>
+    </div>
+
+    <div id="ticketsContainer"></div>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div>&copy; 2026 EventPass Demo UI. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Help & FAQ</a>
+        </div>
+    </div>
+</footer>
 
 <script>
 const DEMO_TICKETS = [
     {
-        eventTitle: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
-        dateTime: "20 Dec 2026 (Sun.) 07:00 pm",
-        venue: "National Stadium",
+        ticketIndex: "Ticket 1 of 2",
+        eventTitle: "SAMPLE WORLD TOUR IN SINGAPORE",
+        dateTime: "20 Dec 2026 (Sun.) • 07:00 PM",
+        venue: "National Stadium, Singapore",
+        gate: "GATE 3",
         section: "PA3",
-        rowSeat: "Row 5 , Seat 7",
-        tierName: "VIP PRESALE",
-        tierPriceLine: "VIP MEMBERSHIP PRESALE $388.00",
-        bookingFee: 20.00,
-        subtotal: 408.00
+        row: "5",
+        seat: "7",
+        tierName: "VIP SOUNDCHECK PACKAGE",
+        holderName: "Jane Doe",
+        barcodeId: "DEMO-9920-4810-771",
+        priceTotal: "S$408.00"
     },
     {
-        eventTitle: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
-        dateTime: "20 Dec 2026 (Sun.) 07:00 pm",
-        venue: "National Stadium",
+        ticketIndex: "Ticket 2 of 2",
+        eventTitle: "SAMPLE WORLD TOUR IN SINGAPORE",
+        dateTime: "20 Dec 2026 (Sun.) • 07:00 PM",
+        venue: "National Stadium, Singapore",
+        gate: "GATE 3",
         section: "PA3",
-        rowSeat: "Row 5 , Seat 8",
-        tierName: "VIP PRESALE",
-        tierPriceLine: "VIP MEMBERSHIP PRESALE $388.00",
-        bookingFee: 20.00,
-        subtotal: 408.00
+        row: "5",
+        seat: "8",
+        tierName: "VIP SOUNDCHECK PACKAGE",
+        holderName: "Jane Doe",
+        barcodeId: "DEMO-9920-4810-772",
+        priceTotal: "S$408.00"
     }
 ];
 
-const calendarSvg = `
-<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-    <line x1="16" y1="2" x2="16" y2="6"></line>
-    <line x1="8" y1="2" x2="8" y2="6"></line>
-    <line x1="3" y1="10" x2="21" y2="10"></line>
-</svg>`;
+/* Placeholder SVG QR Matrix */
+function generatePlaceholderQrSvg() {
+    const size = 110;
+    const cells = 11;
+    const cellSize = size / cells;
+    let rects = "";
 
-const pinSvg = `
-<svg class="meta-icon" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-</svg>`;
+    for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+            const isCorner = (r < 3 && c < 3) || (r < 3 && c > cells - 4) || (r > cells - 4 && c < 3);
+            const isFilled = isCorner || ((r * 7 + c * 13) % 3 === 0);
+            if (isFilled) {
+                rects += `<rect x="${c * cellSize}" y="${r * cellSize}" width="${cellSize}" height="${cellSize}" fill="#111827"/>`;
+            }
+        }
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+}
+
+function generateInitialBars() {
+    const widths = [2, 4, 1, 3, 2, 5, 1, 2, 4, 1, 3, 2, 1, 4, 2, 3, 1, 5, 2, 3, 1, 4, 2, 2, 4, 1, 3, 2];
+    return widths.map(w => `<div class="bar" style="width:${w}px;"></div>`).join("");
+}
 
 function renderTickets() {
-    const total = DEMO_TICKETS.reduce((sum, item) => sum + item.subtotal, 0);
-    document.getElementById("topSubtotal").textContent = `Subtotal: $${total.toFixed(2)}`;
-
     const container = document.getElementById("ticketsContainer");
-    container.innerHTML = DEMO_TICKETS.map((t) => `
-        <div class="ticket-section">
-            <div class="btn-wrap">
-                <button type="button" class="print-btn" onclick="window.print()">Print-at-Home</button>
+    container.innerHTML = DEMO_TICKETS.map((t, idx) => `
+        <article class="ticket-card">
+            <div class="watermark">DEMO WIREFRAME</div>
+            <div class="ticket-top-band">
+                <span>${t.tierName}</span>
+                <span>${t.ticketIndex}</span>
             </div>
 
-            <div class="event-title">${t.eventTitle}</div>
+            <div class="ticket-body">
+                <div class="event-title">${t.eventTitle}</div>
+                <div class="meta-row">📅 <span>${t.dateTime}</span></div>
+                <div class="meta-row">📍 <span>${t.venue}</span></div>
 
-            <div class="meta-row">
-                ${calendarSvg}
-                <span>${t.dateTime}</span>
+                <div class="seat-grid">
+                    <div class="seat-cell">
+                        <span>Entry</span>
+                        <strong>${t.gate}</strong>
+                    </div>
+                    <div class="seat-cell">
+                        <span>Section</span>
+                        <strong>${t.section}</strong>
+                    </div>
+                    <div class="seat-cell">
+                        <span>Row</span>
+                        <strong>${t.row}</strong>
+                    </div>
+                    <div class="seat-cell">
+                        <span>Seat</span>
+                        <strong>${t.seat}</strong>
+                    </div>
+                </div>
+
+                <div class="pass-divider"></div>
+
+                <div class="barcode-box">
+                    <div class="qr-frame">
+                        ${generatePlaceholderQrSvg()}
+                        <div class="scan-beam"></div>
+                    </div>
+
+                    <div class="linear-barcode-wrap">
+                        <div class="barcode-bars" id="bars-${idx}">
+                            ${generateInitialBars()}
+                        </div>
+                    </div>
+
+                    <div class="dynamic-status">
+                        <span class="pulse-dot"></span>
+                        <span>Dynamic Demo Code • Auto-refreshes every 15s</span>
+                    </div>
+                    <div class="barcode-id" id="code-id-${idx}">${t.barcodeId}</div>
+                </div>
+
+                <div class="ticket-footer-meta">
+                    <span>Holder: <strong>${t.holderName}</strong></span>
+                    <span>Paid: <strong>${t.priceTotal}</strong> (incl. fee)</span>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn-download" onclick="alert('Demo: Downloads formatted PDF e-Ticket');">⬇ Download PDF e-Ticket</button>
+                    <button type="button" class="btn-wallet" onclick="alert('Demo: Adds pass to Mobile Wallet');">Add to Mobile Wallet</button>
+                </div>
             </div>
-
-            <div class="meta-row">
-                ${pinSvg}
-                <span>${t.venue}</span>
-            </div>
-
-            <div class="blue-label">Seat Info</div>
-            <div class="seat-sec">${t.section}</div>
-            <div class="seat-row">${t.rowSeat}</div>
-
-            <div class="blue-label">Ticket Info</div>
-            <div class="ticket-line">${t.tierName}</div>
-            <div class="ticket-line">${t.tierPriceLine}</div>
-
-            <div class="fee-text">Booking Fee: $${t.bookingFee.toFixed(2)}</div>
-            <div class="subtotal-text">Subtotal: $${t.subtotal.toFixed(2)}</div>
-
-            <div class="btn-wrap-bottom">
-                <button type="button" class="print-btn" onclick="window.print()">Print-at-Home</button>
-            </div>
-        </div>
+        </article>
     `).join("");
 }
+
+/* Simulate periodic dynamic barcode token rotation */
+setInterval(() => {
+    document.querySelectorAll(".barcode-bars").forEach((barGroup, idx) => {
+        barGroup.querySelectorAll(".bar").forEach(bar => {
+            const newWidth = Math.floor(Math.random() * 4) + 1;
+            bar.style.width = `${newWidth}px`;
+        });
+        const tokenSuffix = Math.floor(100 + Math.random() * 900);
+        const idEl = document.getElementById(`code-id-${idx}`);
+        if (idEl) {
+            idEl.textContent = `${DEMO_TICKETS[idx].barcodeId}-${tokenSuffix}`;
+        }
+    });
+}, 4000);
 
 renderTickets();
 </script>
