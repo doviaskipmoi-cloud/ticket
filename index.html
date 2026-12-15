@@ -19,18 +19,6 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
-
-/* Top Prototype Banner */
-.demo-banner {
-    background-color: #fef3c7;
-    color: #92400e;
-    text-align: center;
-    padding: 8px 16px;
-    font-size: 12px;
-    font-weight: 600;
-    border-bottom: 1px solid #fde68a;
-}
-
 /* Global Navigation Bar */
 .navbar {
     background-color: #1e3a8a;
@@ -155,21 +143,6 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     overflow: hidden;
 }
-
-/* Subtle Wireframe Watermark */
-.watermark {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(-25deg);
-    font-size: 42px;
-    font-weight: 900;
-    color: rgba(156, 163, 175, 0.14);
-    pointer-events: none;
-    user-select: none;
-    white-space: nowrap;
-}
-
 .card-title {
     font-size: 15px;
     font-weight: 700;
@@ -350,11 +323,6 @@ body {
 </style>
 </head>
 <body>
-
-<div class="demo-banner">
-    UI PROTOTYPE / WIREFRAME DEMO — Placeholder data for layout demonstration only
-</div>
-
 <header class="navbar">
     <div class="nav-left">
         <a href="#" class="nav-brand">EventPass Demo</a>
@@ -376,13 +344,13 @@ body {
 
     <div class="page-header">
         <h1 class="page-title">Order Confirmation</h1>
-        <div class="order-meta">Order #: <strong>DEMO-849201-SG</strong> • Placed on 15 Oct 2026</div>
+        <div class="order-meta">Order #: <strong>-849201-SG</strong> • Placed on 15 Oct 2026</div>
     </div>
 
     <div class="content-grid">
         <!-- Left Column: Event & Ticket Details -->
         <section class="card">
-            <div class="watermark">DEMO WIREFRAME</div>
+            <div class="watermark">WIREFRAME</div>
             <div class="card-title">
                 <span>Event & Ticket Summary</span>
                 <span class="status-badge">Confirmed</span>
@@ -426,11 +394,11 @@ body {
             <div class="action-group">
                 <div class="btn-row">
                     <button type="button" class="btn-primary" id="openTicketsBtn">View Individual Tickets</button>
-                    <button type="button" class="btn-secondary" onclick="alert('Demo: Opens ticket transfer modal');">Transfer Tickets</button>
+                    <button type="button" class="btn-secondary" onclick="alert(': Opens ticket transfer modal');">Transfer Tickets</button>
                 </div>
                 <div class="download-links">
-                    <a href="#download-pdf" onclick="alert('Demo: Triggers PDF e-Ticket download'); return false;">⬇ Download e-Tickets (PDF)</a>
-                    <a href="#download-receipt" onclick="alert('Demo: Triggers tax invoice download'); return false;">📄 Download Tax Invoice</a>
+                    <a href="#download-pdf" onclick="alert(': Triggers PDF e-Ticket download'); return false;">⬇ Download e-Tickets (PDF)</a>
+                    <a href="#download-receipt" onclick="alert(': Triggers tax invoice download'); return false;">📄 Download Tax Invoice</a>
                 </div>
             </div>
         </section>
