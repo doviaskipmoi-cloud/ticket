@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ticket Receipt View</title>
+<title>Demo — Ticket Receipt View</title>
 <style>
 * {
     box-sizing: border-box;
@@ -165,7 +165,7 @@ body {
         background: #ffffff;
         padding: 0;
     }
-    .-banner,
+    .demo-banner,
     .print-btn {
         display: none;
     }
@@ -179,8 +179,8 @@ body {
 </head>
 <body>
 
-<div class="ticket">
-     DISPLAY — Sample Ticket Receipt Layout (2x Consecutive VIP Soundcheck Seats)
+<div class="demo-banner">
+    DISPLAY — Sample Ticket Receipt Layout (2x Consecutive VIP Soundcheck Seats)
 </div>
 
 <div class="page-wrapper">
@@ -193,7 +193,7 @@ body {
 </div>
 
 <script>
-const _TICKETS = [
+const TICKETS = [
     {
         eventName: "BTS WORLD TOUR ‘ARIRANG’ IN SINGAPORE",
         dateTime: "20 Dec 2026 (Sun.) 07:00 pm",
@@ -222,7 +222,7 @@ const _TICKETS = [
     }
 ];
 
-function renderTickets() {
+function renderDemoTickets() {
     const container = document.getElementById("ticketsList");
     const totalAmount = TICKETS.reduce((sum, t) => sum + t.subtotal, 0);
     document.getElementById("orderSubtotal").textContent = `Subtotal: $${totalAmount.toFixed(2)}`;
@@ -259,7 +259,7 @@ function renderTickets() {
     `).join("");
 }
 
-renderTickets();
+renderDemoTickets();
 </script>
 
 </body>
